@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Guía interactiva de osciloscopio, generador de funciones y figuras de Lissajous. Universidad del Valle, Seccional Tuluá.">
+<link rel="icon" href="img/isebas-sticker.png">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font-size:14px;font-family:system-ui,sans-serif}
@@ -217,6 +218,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .lxout .warn{color:var(--bad)}
 .lxout .m{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 @media (max-width:900px){ .explorer{grid-template-columns:1fr} }
+.brand{display:block;width:180px;height:auto;margin:0 0 18px -6px;transform-origin:left center}
+footer.end{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer.end img{width:96px;height:auto;flex:none}
 footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 
 @media (max-width:900px){
@@ -237,6 +241,7 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
 <div class="wrap">
 <header class="hero">
   <div>
+    <img class="brand" src="img/isebas-sticker.png" alt="iSebas, aprende haciendo" width="180" height="75">
     <div class="inst">Universidad del Valle <span>Seccional Tuluá</span> <span>Tecnología en Electrónica Industrial</span></div>
     <h1>Osciloscopio, generador de funciones y figuras de Lissajous</h1>
     <p class="lede">Aprende a encender, ajustar y leer los dos instrumentos que más vas a usar en el laboratorio. Hoy practicas en un banco virtual; en la sesión de laboratorio repetirás el trabajo con el equipo real, siguiendo la guía escrita.</p>
@@ -664,7 +669,7 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
   <textarea id="copyFallback" hidden readonly style="width:100%;min-height:200px;font-family:var(--f-mono);font-size:.82rem;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)"></textarea>
 </section>
 
-<footer class="end">Universidad del Valle, Seccional Tuluá · Tecnología en Electrónica Industrial · Guía de laboratorio preparada por Juan Sebastián Correa Fernández.</footer>
+<footer class="end"><img src="img/isebas-sticker.png" alt="iSebas" width="96" height="40" loading="lazy"><span>Universidad del Valle, Seccional Tuluá · Tecnología en Electrónica Industrial · Guía preparada por Juan Sebastián Correa Fernández.</span></footer>
 </div>
 
 <script>
