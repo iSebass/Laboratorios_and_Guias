@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Guía interactiva de osciloscopio, generador de funciones y figuras de Lissajous. Universidad del Valle, Seccional Tuluá.">
-<link rel="icon" href="img/isebas-sticker.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpath d='M69.5 34.15 A34 34 0 1 1 30.5 34.15' fill='none' stroke='%2310B981' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M50 18V58' stroke='%2310B981' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font-size:14px;font-family:system-ui,sans-serif}
@@ -15,7 +15,7 @@ img{max-width:100%}
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Documento de laboratorio a una columna de lectura (70ch) con un banco de instrumentos a ancho completo.
    Colores de canal tomados de la convención de osciloscopios: CH1 amarillo, CH2 cian. */
@@ -218,9 +218,14 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .lxout .warn{color:var(--bad)}
 .lxout .m{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 @media (max-width:900px){ .explorer{grid-template-columns:1fr} }
-.brand{display:block;width:180px;height:auto;margin:0 0 18px -6px;transform-origin:left center}
+.sig{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-family:var(--f-mono);font-size:.82rem;align-self:center}
+.sig svg{width:16px;height:18px;color:var(--ok)}
+.sig b{font-family:"Bebas Neue",var(--f-text);font-weight:400;font-size:1.25rem;letter-spacing:.03em;line-height:1}
+.sig.big{margin-left:0}
+.sig.big svg{width:22px;height:25px}
+.sig.big b{font-size:1.6rem}
 footer.end{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-footer.end img{width:96px;height:auto;flex:none}
+
 footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 
 @media (max-width:900px){
@@ -241,7 +246,6 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
 <div class="wrap">
 <header class="hero">
   <div>
-    <img class="brand" src="img/isebas-sticker.png" alt="iSebas, aprende haciendo" width="180" height="75">
     <div class="inst">Universidad del Valle <span>Seccional Tuluá</span> <span>Tecnología en Electrónica Industrial</span></div>
     <h1>Osciloscopio, generador de funciones y figuras de Lissajous</h1>
     <p class="lede">Aprende a encender, ajustar y leer los dos instrumentos que más vas a usar en el laboratorio. Hoy practicas en un banco virtual; en la sesión de laboratorio repetirás el trabajo con el equipo real, siguiendo la guía escrita.</p>
@@ -266,6 +270,7 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
   <a href="#banco">4. Banco virtual</a>
   <a href="#retos">5. Retos</a>
   <a href="#analisis">6. Cierre</a>
+  <span class="sig" aria-label="Una guía de iSebas"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M69.5 34.15 A34 34 0 1 1 30.5 34.15" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><path d="M50 18V58" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg><b>iSebas</b></span>
 </nav>
 
 <!-- ============ ANTES DE EMPEZAR ============ -->
@@ -415,9 +420,9 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
     <span class="kicker">SECCIÓN 3</span>
     <h2>Figuras de Lissajous</h2>
     <p>En modo X-Y la señal del canal 1 mueve el punto de izquierda a derecha y la del canal 2 lo mueve de arriba abajo. Si las dos son senoidales, el punto dibuja una figura cerrada que solo se queda quieta cuando la relación entre las frecuencias es una fracción de números enteros pequeños, como 1:2 o 3:4.</p>
-    <h3>Relación de frecuencias: cuenta los puntos de contacto</h3>
-    <p>Imagina una línea horizontal tocando el borde superior de la figura y una línea vertical tocando su borde lateral. Cuenta cuántas veces la figura toca cada línea:</p>
-    <div><span class="formula">f<sub>Y</sub> / f<sub>X</sub> = N<sub>horizontal</sub> / N<sub>vertical</sub></span></div>
+    <h3>Relación de frecuencias: cuenta los puntos de tangencia</h3>
+    <p>Un <strong>punto de tangencia</strong> es un punto donde la figura toca una línea sin cruzarla. Imagina una línea horizontal apoyada en el borde de arriba de la figura y una línea vertical apoyada en su borde lateral. Cuenta cuántas veces la figura toca cada línea:</p>
+    <div><span class="formula">f<sub>Y</sub> / f<sub>X</sub> = tangencias con la línea de arriba / tangencias con la línea lateral</span></div>
     <p>Si la figura toca 3 veces la línea horizontal y 2 veces la vertical, f<sub>Y</sub> : f<sub>X</sub> = 3 : 2. Con f<sub>X</sub> = 1 kHz en el canal 1, el canal 2 está en 1,5 kHz.</p>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px">
@@ -427,7 +432,7 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
 
   <div class="prose">
     <h3>Explorador de figuras</h3>
-    <p>Elige las dos frecuencias y la fase, y mira cómo el punto recorre la figura mientras las dos señales avanzan. Los puntos naranjas marcan los contactos con la línea de arriba y con la línea lateral: cuéntalos y compáralos con la relación de frecuencias.</p>
+    <p>Elige las dos frecuencias y la fase, y mira cómo el punto recorre la figura mientras las dos señales avanzan. Los puntos naranjas marcan las tangencias: los puntos donde la figura toca la línea de arriba y la línea lateral. Cuéntalos y compáralos con la relación de frecuencias.</p>
   </div>
   <div class="explorer" id="explorer">
     <div class="screens">
@@ -454,7 +459,7 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
         <div class="rangerow"><div class="row"><span>Amplitud Y</span><output class="mono" id="lxAyOut"></output></div>
           <input type="range" id="lxAy" min="0.5" max="3.8" step="0.1" aria-label="Amplitud del eje Y en divisiones"></div>
         <div class="row"><span>Trazar el punto</span><button type="button" class="toggle" id="lxTrace" aria-pressed="true">Sí</button></div>
-        <div class="row"><span>Marcar contactos</span><button type="button" class="toggle" id="lxMarks" aria-pressed="true">Sí</button></div>
+        <div class="row"><span>Marcar tangencias</span><button type="button" class="toggle" id="lxMarks" aria-pressed="true">Sí</button></div>
         <div class="row"><span>Generadores separados (la figura gira)</span><button type="button" class="toggle" id="lxDetune" aria-pressed="false">No</button></div>
       </div>
       <div class="lxout" id="lxOut" role="status"></div>
@@ -669,7 +674,7 @@ footer.end{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);fon
   <textarea id="copyFallback" hidden readonly style="width:100%;min-height:200px;font-family:var(--f-mono);font-size:.82rem;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)"></textarea>
 </section>
 
-<footer class="end"><img src="img/isebas-sticker.png" alt="iSebas" width="96" height="40" loading="lazy"><span>Universidad del Valle, Seccional Tuluá · Tecnología en Electrónica Industrial · Guía preparada por Juan Sebastián Correa Fernández.</span></footer>
+<footer class="end"><span class="sig big" aria-label="iSebas"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M69.5 34.15 A34 34 0 1 1 30.5 34.15" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><path d="M50 18V58" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg><b>iSebas</b></span><span>Universidad del Valle, Seccional Tuluá · Tecnología en Electrónica Industrial · Guía preparada por Juan Sebastián Correa Fernández.</span></footer>
 </div>
 
 <script>
@@ -1027,8 +1032,8 @@ const EX = [
     check() {
       if (S.mode !== 'XY') return [false, 'Pasa a modo X-Y.'];
       const r = S.gens[1].f / S.gens[0].f;
-      if (Math.abs(r - 1.5) < 0.003) return [true, `Bien: ${fmtF(S.gens[1].f)}. f_Y / f_X = 900 / 600 = 3 / 2, igual a 3 contactos horizontales sobre 2 verticales.`];
-      if (Math.abs(r - 2 / 3) < 0.003) return [false, 'Esa es la relación 2 : 3. Cuenta otra vez los contactos con el borde superior.'];
+      if (Math.abs(r - 1.5) < 0.003) return [true, `Bien: ${fmtF(S.gens[1].f)}. f_Y / f_X = 900 / 600 = 3 / 2, igual a 3 tangencias arriba sobre 2 al lado.`];
+      if (Math.abs(r - 2 / 3) < 0.003) return [false, 'Esa es la relación 2 : 3. Cuenta otra vez las tangencias con la línea de arriba.'];
       return [false, `La relación actual es ${nf(r, 3)}. ¿Qué frecuencia necesita el generador 2 para que f_Y / f_X = 3 / 2?`];
     } }
 ];
@@ -1054,7 +1059,7 @@ const RETOS = [
     },
     solution: sol => `Era una señal ${waveName[sol.wave]} de ${fmtF(sol.f)} y ${nf(sol.vpp, 2)} Vpp.` },
   { tag:'Reto 2 · X-Y', t:'¿Qué relación tienen?',
-    d:'Los dos generadores están ocultos y el osciloscopio está en X-Y. Cuenta los puntos de contacto y escribe la relación f_Y : f_X en números enteros.',
+    d:'Los dos generadores están ocultos y el osciloscopio está en X-Y. Cuenta las tangencias (los puntos donde la figura toca la línea de arriba y la lateral) y escribe la relación f_Y : f_X en números enteros.',
     fields:[['fy', 'f_Y'], ['fx', 'f_X']],
     start() {
       const [a, b] = pick([[1, 2], [2, 1], [1, 3], [3, 1], [2, 3], [3, 2], [3, 4], [4, 3]]);
@@ -1065,8 +1070,8 @@ const RETOS = [
     check(sol, a) {
       if (!(a.fy > 0) || !(a.fx > 0)) return [false, 'Escribe los dos números.'];
       if (Math.abs(a.fy * sol.b - a.fx * sol.a) < 1e-9) return [true, `Correcto: ${sol.a} : ${sol.b}.`];
-      if (Math.abs(a.fy * sol.a - a.fx * sol.b) < 1e-9) return [false, 'Lo tienes al revés: los contactos con la línea horizontal corresponden a f_Y, que va arriba.'];
-      return [false, 'No coincide. Imagina una línea tocando el borde superior y otra tocando el borde derecho, y cuenta los contactos de cada una.'];
+      if (Math.abs(a.fy * sol.a - a.fx * sol.b) < 1e-9) return [false, 'Lo tienes al revés: las tangencias con la línea de arriba corresponden a f_Y, que va primero.'];
+      return [false, 'No coincide. Imagina una línea apoyada en el borde de arriba y otra en el borde derecho, y cuenta cuántas veces toca la figura cada una.'];
     },
     solution: sol => `f_Y : f_X = ${sol.a} : ${sol.b}. El generador 1 estaba en ${fmtF(sol.f1)} y el generador 2 en ${fmtF(sol.f2)}.` },
   { tag:'Reto 3 · X-Y', t:'Mide el desfase',
@@ -1242,8 +1247,8 @@ const QS = [
 ];
 const LXQ = [
   'En 1 : 1, ¿qué fase produce un círculo? ¿Qué debe pasar con las amplitudes para que sea un círculo y no una elipse?',
-  'Pon 1 : 2 y busca una fase en la que la figura quede abierta. ¿Qué fase es? ¿Por qué esa figura no sirve para contar contactos?',
-  'Pon 3 : 4. ¿Cuántos contactos ves arriba y al lado? ¿Se cumple la regla f_Y / f_X = contactos arriba / contactos al lado?',
+  'Pon 1 : 2 y mueve la fase hasta que la figura deje de ser cerrada y quede como un arco abierto (el punto va y vuelve por el mismo camino). ¿En qué fase pasa? Mira los puntos naranjas: ¿por qué con esa figura no puedes contar bien cuántas veces toca la línea de arriba y la lateral?',
+  'Pon 3 : 4 y cuenta los puntos naranjas: cuántas veces la figura toca la línea de arriba y cuántas la línea lateral. ¿Se cumple la regla f_Y / f_X = tangencias arriba / tangencias al lado?',
   'Activa «Generadores separados». ¿Qué le pasa a la figura y por qué ocurre en el laboratorio real?'
 ];
 $('#lxqa').innerHTML = LXQ.map((q, i) => `<label>${i + 1}. ${q}<textarea data-save id="lxq${i + 1}"></textarea></label>`).join('');
@@ -1317,7 +1322,7 @@ function lxDraw() {
     ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, h); ctx.moveTo(px, py); ctx.lineTo(0, py); ctx.stroke(); ctx.restore();
     ctx.fillStyle = C.hi; ctx.beginPath(); ctx.arc(px, py, 4.5 * dpr, 0, TAU); ctx.fill();
   }
-  // Contactos con la línea de arriba (máximos de y) y con la lateral derecha (máximos de x)
+  // Tangencias con la línea de arriba (máximos de y) y con la lateral derecha (máximos de x)
   const top = [], side = [];
   for (let k = 0; k < a; k++) { const t = (Math.PI / 2 - ph + TAU * k) / a; const x = X(t); if (!top.some(v => Math.abs(v - x) < 3 * dpr)) top.push(x); }
   for (let k = 0; k < b; k++) { const t = (Math.PI / 2 + TAU * k) / b; const y = Y(t); if (!side.some(v => Math.abs(v - y) < 3 * dpr)) side.push(y); }
@@ -1342,8 +1347,8 @@ function lxDraw() {
   $('#lxOut').innerHTML =
     `<span class="big">f<sub>Y</sub> : f<sub>X</sub> = ${a} : ${b}</span>` +
     (g > 1 ? `<span>${LX.fy} : ${LX.fx} es la misma relación que ${a} : ${b}, así que la figura es la misma.</span>` : '') +
-    `<span class="m">Contactos arriba: ${top.length} · contactos al lado: ${side.length}</span>` +
-    (open ? '<span class="warn">Figura abierta: la curva pasa dos veces por el mismo camino y los contactos se superponen. Cambia un poco la fase para contar bien.</span>' : '') +
+    `<span class="m">Tangencias arriba: ${top.length} · tangencias al lado: ${side.length}</span>` +
+    (open ? '<span class="warn">Figura abierta: la curva pasa dos veces por el mismo camino y las tangencias quedan en las esquinas o se superponen. Cambia un poco la fase para contar bien.</span>' : '') +
     (LX.detune ? '<span>Con dos generadores separados la fase cambia sola y la figura parece girar.</span>' : '') +
     phaseTxt;
   lxSig('#lxX', b, 0, LX.ax, C.t1);
